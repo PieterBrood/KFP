@@ -4,6 +4,7 @@ body {
 
 nav {
     text-align: center;
-    gap: 0; 
+    gap: 10px; 
+    white-space: 10px;
     background-color: darkgray;
 }
