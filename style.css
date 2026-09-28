@@ -4,12 +4,12 @@ body {
 
 nav {
     text-align: center;
-    gap: 10; 
+    gap: 10px; 
     background-color: black;
 }
 
 .diensten article {
-    padding: 10;
-    margin: 10;
+    padding: 10px;
+    margin: 10px;
     background-color: darkgray;
 }
