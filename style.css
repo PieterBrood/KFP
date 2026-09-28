@@ -3,7 +3,8 @@ body {
 }
 
 nav {
-    text-align: center;
-    gap: 10; 
+    display: flex;
+    justify-content: center;
+    gap: 10px;
     background-color: black;
 }
