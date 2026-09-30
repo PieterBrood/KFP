@@ -211,3 +211,10 @@ ul.product-list li, ul.cart-list li {
   justify-content: space-between;
   align-items: center;
 }
+
+.winkelwagen-product {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
