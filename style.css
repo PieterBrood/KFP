@@ -8,26 +8,7 @@ nav {
     background-color: black;
 }
 
-.diensten article {
-    padding: 10px;
-    margin: 10px;
-    background-color: darkgray;
+.html {
+    scroll-behavior: smooth;
 }
 
-.homepage article {
-    padding: 10px;
-    margin: 10px;
-    background-color: darkgray;
-}
-
-.overons article {
-    padding: 10px;
-    margin: 10px;
-    background-color: darkgray;
-}
-
-.producten article {
-    padding: 10px;
-    margin: 10px;
-    background-color: darkgray;
-}
