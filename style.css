@@ -11,3 +11,48 @@ nav {
 .html {
     scroll-behavior: smooth;
 }
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+:root {
+  --color-black: #0f172a;
+  --color-black-light: #1e293b; 
+  --color-white: #ffffff;       
+  --color-blue: #2563eb;        
+  --color-blue-hover: #1d4ed8;  
+  --color-blue-light: #eff6ff;  
+  --color-gray-light: #f8fafc;  
+  --color-gray-border: #e2e8f0; 
+  --color-gray-text: #64748b;   
+  --color-gray-dark: #334155;   
+
+  
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+li {
+    font-weight: 500;
+}
