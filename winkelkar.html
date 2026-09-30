@@ -2,21 +2,90 @@
 <html>
 
 <head>
-  <link rel="stylesheet" href="style.css">
-  <meta charset="UTF-8">
-
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Winkelwagen - KFP</title>
 </head>
 
 <body>
-  <nav>
-    <a href="homepage.html">Homepage |</a>
-    <a href="diensten.html">Diensten / Producten |</a>
-    <a href="overons.html">Over ons / Contact |</a>
-    <a href="winkelkar.html">🛒</a>
-  </nav>
 
+    <nav>
+        <a href="homepage.html">Homepage |</a>
+        <a href="diensten.html">Diensten / Producten |</a>
+        <a href="overons.html">Over ons / Contact |</a>
+        <a href="winkelkar.html">🛒</a>
+    </nav>
+
+    <header>
+        <h1>🛒 Jouw winkelwagen</h1>
+
+        <div id="winkelwagen"></div>
+
+        <h2 id="totaal">Totaal: €0,00</h2>
+
+        <button onclick="winkelwagenLeegmaken()">
+            Winkelwagen leegmaken
+        </button>
+    </header>
+
+    <script>
+        function toonWinkelwagen() {
+            let winkelwagen = JSON.parse(localStorage.getItem("winkelwagen")) || [];
+            let winkelwagenDiv = document.getElementById("winkelwagen");
+            let totaal = 0;
+
+            winkelwagenDiv.innerHTML = "";
+
+            if (winkelwagen.length === 0) {
+                winkelwagenDiv.innerHTML = "<p>Je winkelwagen is leeg.</p>";
+                document.getElementById("totaal").innerText = "Totaal: €0,00";
+                return;
+            }
+
+            winkelwagen.forEach(function(product, index) {
+                totaal += product.prijs;
+
+                let productDiv = document.createElement("div");
+
+                productDiv.innerHTML = `
+                    <p>
+                        <strong>${product.naam}</strong>
+                        - €${product.prijs.toFixed(2)}
+                        <button onclick="verwijderProduct(${index})">
+                            Verwijderen
+                        </button>
+                    </p>
+                `;
+
+                winkelwagenDiv.appendChild(productDiv);
+            });
+
+            document.getElementById("totaal").innerText =
+                "Totaal: €" + totaal.toFixed(2);
+        }
+
+        function verwijderProduct(index) {
+            let winkelwagen = JSON.parse(localStorage.getItem("winkelwagen")) || [];
+
+            winkelwagen.splice(index, 1);
+
+            localStorage.setItem(
+                "winkelwagen",
+                JSON.stringify(winkelwagen)
+            );
+
+            toonWinkelwagen();
+        }
+
+        function winkelwagenLeegmaken() {
+            localStorage.removeItem("winkelwagen");
+
+            toonWinkelwagen();
+        }
+
+        toonWinkelwagen();
+    </script>
 
 </body>
-
 
 </html>
