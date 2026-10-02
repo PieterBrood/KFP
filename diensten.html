@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -6,7 +7,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>KFP Diensten & Producten</title>
+    <title>KFP | Diensten & Producten</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -18,184 +19,288 @@
     <nav>
         <a href="homepage.html">Homepage</a>
 
-        <a href="diensten.html">
-            Diensten / Producten
-        </a>
+        <a href="diensten.html">Diensten / Producten</a>
 
-        <a href="overons.html">
-            Over ons / Contact
-        </a>
+        <a href="overons.html">Over ons / Contact</a>
 
-        <a href="winkelkar.html">
-            🛒 Winkelwagen
-        </a>
+        <a href="winkelkar.html">🛒</a>
     </nav>
 
 
-    <!-- PAGINA -->
+    <!-- HOOFDGEDEELTE -->
 
-    <main>
+    <main class="diensten-pagina">
 
-        <h1>Diensten & Producten</h1>
+        <!-- INTRODUCTIE -->
 
-        <p>
-            Welkom bij diensten en producten!
-            Hier geven wij jou de kans om te beginnen
-            als programmeur of om producten te kopen.
-        </p>
+        <div class="diensten-intro">
+
+            <span class="klein-label">
+                KFP SERVICES
+            </span>
+
+            <h1>
+                Diensten & Producten
+            </h1>
+
+            <p>
+                Van een compleet nieuwe website tot handige
+                programmeercursussen en producten.
+                KFP helpt je verder.
+            </p>
+
+        </div>
 
 
         <!-- DIENSTEN -->
 
-        <h2>Diensten</h2>
+        <section class="diensten">
 
-        <p>
-            Wij leveren als bedrijf verschillende diensten.
-        </p>
+            <div class="sectie-header">
 
-        <ul>
+                <span class="klein-label">
+                    WAT WIJ DOEN
+                </span>
 
-            <li>
-                <h3>Wij maken websites</h3>
-
-                <p>
-                    Wij maken websites zoals jij ze wilt.
-                    Groot of klein, wij passen de website
-                    aan jouw wensen aan.
-                </p>
-            </li>
-
-
-            <li>
-                <h3>Wij onderhouden websites</h3>
+                <h2>
+                    Onze diensten
+                </h2>
 
                 <p>
-                    Wij zorgen ervoor dat jouw website
-                    goed blijft werken en kunnen updates
-                    en aanpassingen uitvoeren.
+                    Wij helpen je met het maken, onderhouden
+                    en verbeteren van websites.
                 </p>
-            </li>
+
+            </div>
 
 
-            <li>
-                <h3>Wij kunnen websites (her)inrichten</h3>
+            <div class="diensten-grid">
 
-                <p>
-                    Niet blij met hoe jouw website eruitziet?
-                    Wij kunnen de website opnieuw inrichten
-                    volgens jouw wensen.
-                </p>
-            </li>
 
-        </ul>
+                <!-- DIENST 1 -->
+
+                <div class="dienst-kaart">
+
+                    <div class="dienst-icoon">
+                        💻
+                    </div>
+
+                    <h3>
+                        Websites maken
+                    </h3>
+
+                    <p>
+                        Wij maken websites die aansluiten
+                        bij jouw wensen. Van een simpele
+                        website tot een uitgebreid project.
+                    </p>
+
+                    <div class="dienst-nummer">
+                        01
+                    </div>
+
+                </div>
+
+
+                <!-- DIENST 2 -->
+
+                <div class="dienst-kaart">
+
+                    <div class="dienst-icoon">
+                        🔧
+                    </div>
+
+                    <h3>
+                        Websites onderhouden
+                    </h3>
+
+                    <p>
+                        Een website moet goed blijven werken.
+                        Wij helpen met updates, verbeteringen
+                        en het oplossen van problemen.
+                    </p>
+
+                    <div class="dienst-nummer">
+                        02
+                    </div>
+
+                </div>
+
+
+                <!-- DIENST 3 -->
+
+                <div class="dienst-kaart">
+
+                    <div class="dienst-icoon">
+                        🎨
+                    </div>
+
+                    <h3>
+                        Websites herinrichten
+                    </h3>
+
+                    <p>
+                        Niet tevreden met het uiterlijk van
+                        je website? Wij kunnen de website
+                        opnieuw ontwerpen en inrichten.
+                    </p>
+
+                    <div class="dienst-nummer">
+                        03
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
 
 
         <!-- PRODUCTEN -->
 
-        <h2>Producten</h2>
+        <section class="producten">
 
-        <p>
-            Wij verkopen ook verschillende producten.
-        </p>
+            <div class="sectie-header">
 
+                <span class="klein-label">
+                    SHOP
+                </span>
 
-        <!-- PRODUCT 1 -->
+                <h2>
+                    Onze producten
+                </h2>
 
-        <div class="product">
+                <p>
+                    Bekijk onze producten en voeg ze eenvoudig
+                    toe aan je winkelwagen.
+                </p>
 
-            <h2>Website Templates</h2>
-
-            <img
-                src="websitetemplates.jpg"
-                alt="Website Templates"
-                width="300"
-            >
-
-            <p>
-                Professionele website templates.
-            </p>
-
-            <p>
-                <strong>€109,99</strong>
-            </p>
-
-            <button
-                onclick="voegToeAanWinkelwagen(
-                    'Website Templates',
-                    109.99,
-                    'websitetemplates.jpg'
-                )"
-            >
-                🛒 Toevoegen aan winkelwagen
-            </button>
-
-        </div>
+            </div>
 
 
-        <!-- PRODUCT 2 -->
-
-        <div class="product">
-
-            <h2>Spoedcursus HTML/CSS</h2>
-
-            <img
-                src="htmlcss.jpg"
-                alt="Spoedcursus HTML/CSS"
-                width="300"
-            >
-
-            <p>
-                Leer de basis van HTML en CSS.
-            </p>
-
-            <p>
-                <strong>€7,50</strong>
-            </p>
-
-            <button
-                onclick="voegToeAanWinkelwagen(
-                    'Spoedcursus HTML/CSS',
-                    7.50,
-                    'htmlcss.jpg'
-                )"
-            >
-                🛒 Toevoegen aan winkelwagen
-            </button>
-
-        </div>
+            <div class="producten-grid">
 
 
-        <!-- PRODUCT 3 -->
+                <!-- PRODUCT 1 -->
 
-        <div class="product">
+                <div class="product">
 
-            <h2>KFPlush</h2>
+                    <div class="product-afbeelding">
 
-            <img
-                src="plushie.jpg"
-                alt="KFPlush"
-                width="300"
-            >
+                        <img
+                            src="websitetemplates.jpg"
+                            alt="Website Templates"
+                        >
 
-            <p>
-                Een leuke KFPlush voor fans van KFP.
-            </p>
+                    </div>
 
-            <p>
-                <strong>€23,99</strong>
-            </p>
+                    <h3>
+                        Website Templates
+                    </h3>
 
-            <button
-                onclick="voegToeAanWinkelwagen(
-                    'KFPlush',
-                    23.99,
-                    'plushie.jpg'
-                )"
-            >
-                🛒 Toevoegen aan winkelwagen
-            </button>
+                    <p>
+                        Professionele templates om snel
+                        een mooie website te maken.
+                    </p>
 
-        </div>
+                    <strong class="product-prijs">
+                        €109,99
+                    </strong>
+
+                    <button
+                        onclick="voegToeAanWinkelwagen(
+                            'Website Templates',
+                            109.99,
+                            'websitetemplates.jpg'
+                        )"
+                    >
+                        🛒 Toevoegen aan winkelwagen
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT 2 -->
+
+                <div class="product">
+
+                    <div class="product-afbeelding">
+
+                        <img
+                            src="htmlcss.jpg"
+                            alt="Spoedcursus HTML CSS"
+                        >
+
+                    </div>
+
+                    <h3>
+                        Spoedcursus HTML/CSS
+                    </h3>
+
+                    <p>
+                        Leer de basis van HTML en CSS
+                        en begin zelf websites te maken.
+                    </p>
+
+                    <strong class="product-prijs">
+                        €7,50
+                    </strong>
+
+                    <button
+                        onclick="voegToeAanWinkelwagen(
+                            'Spoedcursus HTML/CSS',
+                            7.50,
+                            'htmlcss.jpg'
+                        )"
+                    >
+                        🛒 Toevoegen aan winkelwagen
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT 3 -->
+
+                <div class="product">
+
+                    <div class="product-afbeelding">
+
+                        <img
+                            src="plushie.jpg"
+                            alt="KFPlush"
+                        >
+
+                    </div>
+
+                    <h3>
+                        KFPlush
+                    </h3>
+
+                    <p>
+                        Een leuke KFP-plush voor
+                        echte KFP-fans.
+                    </p>
+
+                    <strong class="product-prijs">
+                        €23,99
+                    </strong>
+
+                    <button
+                        onclick="voegToeAanWinkelwagen(
+                            'KFPlush',
+                            23.99,
+                            'plushie.jpg'
+                        )"
+                    >
+                        🛒 Toevoegen aan winkelwagen
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
 
     </main>
 
