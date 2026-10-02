@@ -41,19 +41,44 @@
       </ul>
       <h2>Producten</h2>
       <div>Maar wij leveren als bedrijf ook producten op:</div>
-      <li>
-        €109,99 - Website templates:
-        <button onclick="voegToeAanWinkelwagen('Website templates', 109.99)">
-          Toevoegen aan winkelwagen
-        </button>
-      </li>
+      <ul>
+        <li>
+          <h2>Website templates</h2>
+          <div>€109,99</div>
+          <button onclick="voegToeAanWinkelwagen('Website templates', 109.99)">
+            Toevoegen aan winkelwagen
+          </button>
+        </li>
 
-      <li>
-        €7,50 - Spoedcursus HTML/CSS:
-        <button onclick="voegToeAanWinkelwagen('Spoedcursus HTML/CSS', 7.50)">
-          Toevoegen aan winkelwagen
-        </button>
-      </li>
+        <li>
+          <h2>Spoedcursus HTML/CSS</h2>
+          <div>€7,50</div>
+          <button onclick="voegToeAanWinkelwagen('Spoedcursus HTML/CSS', 7.50)">
+            Toevoegen aan winkelwagen
+          </button>
+        </li>
+
+        <li>
+
+          <details>
+            <summary>
+              <h2>KFPlush</h2>
+            </summary>
+            <div class="product_info">
+              <img src="plushie.jpg" alt="KFPlush" width="300">
+              <div>
+                <p>23,99</p>
+              </div>
+              
+
+          </details>
+
+          <button onclick="voegToeAanWinkelwagen('KFPlush', 23.99, 'plushie.jpg')">
+            Toevoegen aan winkelwagen
+          </button>
+
+
+        </li>
 
       <li>
         €23,99 - KFPlush:
@@ -63,7 +88,6 @@
           <img src= "plushie.jpg">
       </li>
       </ul>
-
       <script src="winkelkar.js"></script>
     </article>
   </header>

@@ -44,18 +44,21 @@
 
             winkelwagen.forEach(function(product, index) {
                 totaal += product.prijs;
-
                 let productDiv = document.createElement("div");
 
                 productDiv.innerHTML = `
-                    <p>
-                        <strong>${product.naam}</strong>
-                        - €${product.prijs.toFixed(2)}
-                        <button onclick="verwijderProduct(${index})">
-                            Verwijderen
-                        </button>
-                    </p>
-                `;
+    <div class="winkelwagen-product">
+        <img src="${product.afbeelding}" width="100">
+
+        <div>
+            <strong>${product.naam}</strong>
+            <p>€${product.prijs.toFixed(2)}</p>
+            <button onclick="verwijderProduct(${index})">
+                Verwijderen
+            </button>
+        </div>
+    </div>
+`;
 
                 winkelwagenDiv.appendChild(productDiv);
             });

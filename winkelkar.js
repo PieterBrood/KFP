@@ -1,10 +1,11 @@
-function voegToeAanWinkelwagen(naam, prijs) {
+function voegToeAanWinkelwagen(naam, prijs, afbeelding) {
 
     let winkelwagen = JSON.parse(localStorage.getItem("winkelwagen")) || [];
 
     let product = {
         naam: naam,
-        prijs: prijs
+        prijs: prijs,
+        afbeelding: afbeelding
     };
 
     winkelwagen.push(product);
