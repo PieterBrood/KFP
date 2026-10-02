@@ -138,13 +138,11 @@ ul li::before {
     font-weight: bold;
 }
 
-/* Styling voor de winkelkarteller in het menu */
 #cart-count {
   font-weight: bold;
   color: #e74c3c;
 }
 
-/* Styling voor de lijsten met producten */
 ul.product-list, ul.cart-list {
   list-style-type: none;
   padding: 0;
@@ -161,7 +159,6 @@ ul.product-list li, ul.cart-list li {
   align-items: center;
 }
 
-/* Algemene styling voor knoppen */
 .btn {
   background-color: #2ec4b6;
   color: white;
@@ -177,7 +174,6 @@ ul.product-list li, ul.cart-list li {
   background-color: #209489;
 }
 
-/* Verwijder / Leegmaken knop styling */
 .btn-danger, button[onclick^="removeItem"] {
   background-color: #e74c3c;
   color: white;
@@ -192,7 +188,6 @@ ul.product-list li, ul.cart-list li {
   background-color: #c0392b;
 }
 
-/* Layout van het winkelkaroverzicht */
 .cart-container {
   max-width: 800px;
   margin: 20px auto;
