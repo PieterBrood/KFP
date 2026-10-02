@@ -946,24 +946,15 @@ main > button:hover {
     }
 }
 
-
-.winkelwagen-header {
-    width: min(850px, 94%);
-    margin: 30px auto 20px;
-    text-align: center;
-}
-
-.winkelwagen-header h1 {
-    margin: 0;
-    color: #0f172a;
-    font-size: 2.5rem;
-}
-
-.winkelwagen-titel {
-    width: min(850px, 94%);
-    margin: 30px auto !important;
-    text-align: center !important;
-
-    color: #0f172a;
-    font-size: 2.5rem;
+.winkelwagen-melding {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: black;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }

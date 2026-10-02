@@ -1,4 +1,5 @@
 function voegToeAanWinkelwagen(naam, prijs, afbeelding) {
+
     let winkelwagen = JSON.parse(localStorage.getItem("winkelwagen")) || [];
 
     winkelwagen.push({
@@ -9,11 +10,19 @@ function voegToeAanWinkelwagen(naam, prijs, afbeelding) {
 
     localStorage.setItem("winkelwagen", JSON.stringify(winkelwagen));
 
-    alert(naam + " is toegevoegd aan je winkelwagen!");
+    const melding = document.createElement("div");
+    melding.className = "winkelwagen-melding";
+    melding.innerHTML = "Product toegevoegd!";
+    document.body.appendChild(melding);
+
+    setTimeout(function() {
+        melding.remove();
+    }, 2000);
 }
 
 
 function toonWinkelwagen() {
+
     const winkelwagenDiv = document.getElementById("winkelwagen");
 
     if (!winkelwagenDiv) {
@@ -28,6 +37,7 @@ function toonWinkelwagen() {
     let totaal = 0;
 
     if (winkelwagen.length === 0) {
+
         winkelwagenDiv.innerHTML =
             "<p>Je winkelwagen is leeg.</p>";
 
@@ -38,6 +48,7 @@ function toonWinkelwagen() {
     }
 
     winkelwagen.forEach(function(product, index) {
+
         totaal += Number(product.prijs);
 
         const div = document.createElement("div");
@@ -73,6 +84,7 @@ function toonWinkelwagen() {
 
 
 function verwijderProduct(index) {
+
     let winkelwagen =
         JSON.parse(localStorage.getItem("winkelwagen")) || [];
 
@@ -83,5 +95,5 @@ function verwijderProduct(index) {
         JSON.stringify(winkelwagen)
     );
 
-    alert(naam + " is toegevoegd aan de winkelwagen!");
+    toonWinkelwagen();
 }
