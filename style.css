@@ -778,21 +778,354 @@ body>section>.teamlid:hover {
     }
 }
 
-function voegToeAanWinkelwagen(naam, prijs, afbeelding) {
+```css
+/* ========================================
+   ALGEMENE STIJL
+======================================== */
 
-    let winkelwagen=JSON.parse(localStorage.getItem("winkelwagen")) || [];
+* {
+    box-sizing: border-box;
+}
 
-    let product= {
-        naam: naam,
-            prijs: prijs,
-            afbeelding: afbeelding
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f6f8;
+    color: #222;
+}
+
+
+/* ========================================
+   NAVIGATIE
+======================================== */
+
+nav {
+    background: #111827;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+
+/* ========================================
+   HOOFDGEDEELTE
+======================================== */
+
+main {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+main h1 {
+    font-size: 36px;
+    margin-bottom: 35px;
+    color: #111827;
+}
+
+
+/* ========================================
+   WINKELWAGEN
+======================================== */
+
+#winkelwagen {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* ========================================
+   PRODUCT IN WINKELWAGEN
+======================================== */
+
+.winkelwagen-product {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.winkelwagen-product:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ========================================
+   PRODUCT AFBEELDING
+======================================== */
+
+.winkelwagen-product img {
+    width: 120px;
+    height: 120px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+    background: #f3f4f6;
+}
+
+
+/* ========================================
+   PRODUCT INFORMATIE
+======================================== */
+
+.winkelwagen-product strong {
+    font-size: 21px;
+    color: #111827;
+}
+
+.winkelwagen-product p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2563eb;
+    margin: 10px 0 15px;
+}
+
+
+/* ========================================
+   VERWIJDER KNOP
+======================================== */
+
+.winkelwagen-product button {
+    background: #ef4444;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 9px 15px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.winkelwagen-product button:hover {
+    background: #dc2626;
+    transform: scale(1.03);
+}
+
+
+/* ========================================
+   TOTAAL
+======================================== */
+
+#totaal {
+    background: white;
+
+    margin-top: 30px;
+    padding: 25px;
+
+    border-radius: 15px;
+
+    text-align: right;
+
+    font-size: 26px;
+    color: #111827;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ========================================
+   WINKELWAGEN LEEGMAKEN
+======================================== */
+
+main > button {
+    display: block;
+
+    margin: 20px 0 0 auto;
+
+    padding: 13px 22px;
+
+    background: #111827;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+main > button:hover {
+    background: #374151;
+    transform: translateY(-1px);
+}
+
+
+/* ========================================
+   LEGE WINKELWAGEN
+======================================== */
+
+#winkelwagen > p {
+    background: white;
+
+    padding: 50px 20px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    color: #6b7280;
+
+    font-size: 18px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ========================================
+   PRODUCTENPAGINA
+======================================== */
+
+.producten {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 25px;
+}
+
+.product {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    transition: 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+}
+
+.product h2 {
+    margin: 15px 0 8px;
+}
+
+.product p {
+    color: #6b7280;
+}
+
+.product button {
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 12px 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.product button:hover {
+    background: #1d4ed8;
+    transform: scale(1.03);
+}
+
+
+/* ========================================
+   MOBIEL
+======================================== */
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 15px;
+        gap: 12px;
+        flex-wrap: wrap;
     }
 
-    ;
+    nav a {
+        font-size: 14px;
+    }
 
-    winkelwagen.push(product);
+    main {
+        margin: 30px auto;
+    }
 
-    localStorage.setItem("winkelwagen", JSON.stringify(winkelwagen));
+    main h1 {
+        font-size: 28px;
+    }
 
-    alert(naam + " is toegevoegd aan de winkelwagen!");
+    .winkelwagen-product {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .winkelwagen-product img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .winkelwagen-product strong {
+        font-size: 17px;
+    }
+
+    .winkelwagen-product p {
+        font-size: 16px;
+    }
+
+    #totaal {
+        font-size: 21px;
+    }
+
+    main > button {
+        width: 100%;
+    }
 }
+```
