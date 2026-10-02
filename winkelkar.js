@@ -83,17 +83,5 @@ function verwijderProduct(index) {
         JSON.stringify(winkelwagen)
     );
 
-    toonWinkelwagen();
+    alert(naam + " is toegevoegd aan de winkelwagen!");
 }
-
-
-function winkelwagenLeegmaken() {
-    localStorage.removeItem("winkelwagen");
-
-    toonWinkelwagen();
-}
-
-
-document.addEventListener("DOMContentLoaded", function() {
-    toonWinkelwagen();
-});
