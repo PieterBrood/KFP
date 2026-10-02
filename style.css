@@ -966,3 +966,54 @@ main > button:hover {
     z-index: 9999;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
+
+/* ========================================
+   AANTAL KNOPPEN
+======================================== */
+
+.aantal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.aantal button {
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.aantal button:hover {
+    background: #1d4ed8;
+}
+
+.aantal span {
+    min-width: 25px;
+
+    text-align: center;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.winkelwagen-info h3 {
+    margin: 0 0 5px;
+}
+
+.winkelwagen-info strong {
+    color: #0f172a;
+    font-size: 1.2rem;
+}
