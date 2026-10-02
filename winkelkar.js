@@ -16,5 +16,10 @@ function voegToeAanWinkelwagen(naam, prijs, afbeelding) {
         JSON.stringify(winkelwagen)
     );
 
-    alert(naam + " is toegevoegd aan de winkelwagen!");
+
+const melding = document.createElement("div");
+melding.className = "winkelwagen-melding";
+melding.innerHTML = "Product toegevoegd!";
+document.body.appendChild(melding);
+
 }
