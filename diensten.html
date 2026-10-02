@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>KFP Diensten & Producten</title>
 
     <link rel="stylesheet" href="style.css">
@@ -11,13 +13,26 @@
 
 <body>
 
+    <!-- NAVIGATIE -->
+
     <nav>
         <a href="homepage.html">Homepage</a>
-        <a href="diensten.html">Diensten / Producten</a>
-        <a href="overons.html">Over ons / Contact</a>
-        <a href="winkelkar.html">🛒 Winkelwagen</a>
+
+        <a href="diensten.html">
+            Diensten / Producten
+        </a>
+
+        <a href="overons.html">
+            Over ons / Contact
+        </a>
+
+        <a href="winkelkar.html">
+            🛒 Winkelwagen
+        </a>
     </nav>
 
+
+    <!-- PAGINA -->
 
     <main>
 
@@ -25,46 +40,93 @@
 
         <p>
             Welkom bij diensten en producten!
+            Hier geven wij jou de kans om te beginnen
+            als programmeur of om producten te kopen.
         </p>
 
+
+        <!-- DIENSTEN -->
 
         <h2>Diensten</h2>
 
         <p>
-            Wij leveren verschillende diensten.
+            Wij leveren als bedrijf verschillende diensten.
         </p>
 
+        <ul>
+
+            <li>
+                <h3>Wij maken websites</h3>
+
+                <p>
+                    Wij maken websites zoals jij ze wilt.
+                    Groot of klein, wij passen de website
+                    aan jouw wensen aan.
+                </p>
+            </li>
+
+
+            <li>
+                <h3>Wij onderhouden websites</h3>
+
+                <p>
+                    Wij zorgen ervoor dat jouw website
+                    goed blijft werken en kunnen updates
+                    en aanpassingen uitvoeren.
+                </p>
+            </li>
+
+
+            <li>
+                <h3>Wij kunnen websites (her)inrichten</h3>
+
+                <p>
+                    Niet blij met hoe jouw website eruitziet?
+                    Wij kunnen de website opnieuw inrichten
+                    volgens jouw wensen.
+                </p>
+            </li>
+
+        </ul>
+
+
+        <!-- PRODUCTEN -->
 
         <h2>Producten</h2>
+
+        <p>
+            Wij verkopen ook verschillende producten.
+        </p>
 
 
         <!-- PRODUCT 1 -->
 
         <div class="product">
 
-            <h2>Website templates</h2>
+            <h2>Website Templates</h2>
 
             <img
                 src="websitetemplates.jpg"
-                alt="Website templates"
+                alt="Website Templates"
                 width="300"
             >
 
-            <p>€109,99</p>
-          </div>
-          <button onclick="voegToeAanWinkelwagen('Website Templates', 109.99, 'websitetemplates.jpg')">
-            Toevoegen aan winkelwagen
-          </button>
-        </li>
+            <p>
+                Professionele website templates.
+            </p>
+
+            <p>
+                <strong>€109,99</strong>
+            </p>
 
             <button
                 onclick="voegToeAanWinkelwagen(
-                    'Website templates',
+                    'Website Templates',
                     109.99,
                     'websitetemplates.jpg'
                 )"
             >
-                🛒 Toevoegen
+                🛒 Toevoegen aan winkelwagen
             </button>
 
         </div>
@@ -82,12 +144,13 @@
                 width="300"
             >
 
-            <p>€7,50</p>
-          </div>
-          <button onclick="voegToeAanWinkelwagen('Spoedcursus HTML/CSS', 7.50, 'htmlcss.jpg')">
-            Toevoegen aan winkelwagen
-          </button>
-        </li>
+            <p>
+                Leer de basis van HTML en CSS.
+            </p>
+
+            <p>
+                <strong>€7,50</strong>
+            </p>
 
             <button
                 onclick="voegToeAanWinkelwagen(
@@ -96,7 +159,7 @@
                     'htmlcss.jpg'
                 )"
             >
-                🛒 Toevoegen
+                🛒 Toevoegen aan winkelwagen
             </button>
 
         </div>
@@ -114,7 +177,13 @@
                 width="300"
             >
 
-            <p>€23,99</p>
+            <p>
+                Een leuke KFPlush voor fans van KFP.
+            </p>
+
+            <p>
+                <strong>€23,99</strong>
+            </p>
 
             <button
                 onclick="voegToeAanWinkelwagen(
@@ -123,7 +192,7 @@
                     'plushie.jpg'
                 )"
             >
-                🛒 Toevoegen
+                🛒 Toevoegen aan winkelwagen
             </button>
 
         </div>
@@ -131,7 +200,8 @@
     </main>
 
 
-    <!-- DIT MOET ER STAAN -->
+    <!-- JAVASCRIPT -->
+
     <script src="winkelkar.js"></script>
 
 </body>
