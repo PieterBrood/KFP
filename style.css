@@ -13,19 +13,19 @@ body {
     line-height: 1.6;
     color: #1e293b;
 
-    background: linear-gradient(
-        135deg,
-        #f8fafc,
-        #eef2ff,
-        #e0f2fe
-    );
+    background: linear-gradient(135deg,
+            #f8fafc,
+            #eef2ff,
+            #e0f2fe);
 }
 
 
+
 nav {
-    width: min(1100px, 94%);
-    margin: 25px auto 0;
-    padding: 10px;
+    width: 90%;
+    max-width: 1100px;
+    margin: 10px auto 0;
+    padding: 15px;
 
     display: flex;
     justify-content: center;
@@ -36,19 +36,15 @@ nav {
     background: #0f172a;
     border-radius: 14px;
 
-    box-shadow:
-        0 10px 30px rgba(15, 23, 42, 0.15);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
 }
 
 nav a {
     padding: 10px 15px;
-
     color: #cbd5e1;
     text-decoration: none;
-
     font-size: 15px;
     font-weight: 600;
-
     border-radius: 8px;
     transition: 0.2s;
 }
@@ -59,6 +55,7 @@ nav a:hover {
 }
 
 
+
 .homepage {
     width: min(1100px, 94%);
     margin: 25px auto;
@@ -67,11 +64,9 @@ nav a:hover {
     text-align: center;
     color: white;
 
-    background: linear-gradient(
-        135deg,
-        #0f172a,
-        #1e3a5f
-    );
+    background: linear-gradient(135deg,
+            #0f172a,
+            #1e3a5f);
 
     border-radius: 22px;
 
@@ -116,7 +111,7 @@ section h2 {
     font-size: 1.8rem;
 }
 
-section > p {
+section>p {
     max-width: 700px;
     margin: 0 auto 20px;
     color: #64748b;
@@ -197,27 +192,27 @@ header article {
     text-align: center;
 }
 
-header article > h1 {
+header article>h1 {
     margin: 0 0 12px;
 
     color: #0f172a;
     font-size: 2.7rem;
 }
 
-header article > div {
+header article>div {
     max-width: 750px;
     margin: 0 auto 20px;
     color: #64748b;
 }
 
-header article > h2 {
+header article>h2 {
     margin: 35px 0 15px;
 
     color: #0f172a;
     font-size: 1.8rem;
 }
 
-header article > ul {
+header article>ul {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
 
@@ -229,7 +224,7 @@ header article > ul {
     list-style: none;
 }
 
-header article > ul > li {
+header article>ul>li {
     padding: 25px;
 
     background: #f8fafc;
@@ -240,7 +235,7 @@ header article > ul > li {
     transition: 0.2s;
 }
 
-header article > ul > li:hover {
+header article>ul>li:hover {
     transform: translateY(-4px);
     border-color: #bae6fd;
 
@@ -248,14 +243,14 @@ header article > ul > li:hover {
         0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
-header article > ul > li > h2,
-header article > ul > li > h3 {
+header article>ul>li>h2,
+header article>ul>li>h3 {
     margin-top: 0;
     color: #0284c7;
 }
 
-header article > ul > li > div,
-header article > ul > li > p {
+header article>ul>li>div,
+header article>ul>li>p {
     color: #64748b;
     line-height: 1.7;
 }
@@ -503,7 +498,7 @@ details img {
 
 
 
-main > button {
+main>button {
     display: block;
 
     margin: 18px auto 40px;
@@ -522,13 +517,13 @@ main > button {
     transition: 0.2s;
 }
 
-main > button:hover {
+main>button:hover {
     background: #475569;
 }
 
 
 
-#winkelwagen > p {
+#winkelwagen>p {
     padding: 40px;
 
     background: white;
@@ -621,11 +616,9 @@ main > button:hover {
 
     text-align: center;
 
-    background: linear-gradient(
-        135deg,
-        #0f172a,
-        #1e3a5f
-    );
+    background: linear-gradient(135deg,
+            #0f172a,
+            #1e3a5f);
 
     color: white;
 
@@ -874,11 +867,11 @@ main > button:hover {
         padding: 28px 18px;
     }
 
-    header article > h1 {
+    header article>h1 {
         font-size: 2.1rem;
     }
 
-    header article > ul {
+    header article>ul {
         grid-template-columns: 1fr;
     }
 
