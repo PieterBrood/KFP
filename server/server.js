@@ -1,6 +1,8 @@
 "use strict";
 
 const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
 const { URL } = require("node:url");
 
 const port = Number(process.env.PORT || 3000);
@@ -10,11 +12,26 @@ const model = process.env.KLM_MODEL || "MinimaLabs/KLM-1.6-Chat";
 const requests = new Map();
 const windowMs = 10 * 60 * 1000;
 const limit = 20;
-const system = "You are KFP's helpful website assistant. Answer only questions about KFP's website services and products. Do not invent prices, policies, capabilities, or orders. Be concise, friendly, and answer in English.";
+const staticRoot = path.resolve(__dirname, "..");
+const system = "You are KFP's helpful website assistant. Always answer in Dutch. Answer only questions about KFP's website services and products. Do not invent prices, policies, capabilities, or orders. Be concise and friendly.";
+const mimeTypes = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png" };
 
 function json(response, status, body) {
     response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
     response.end(JSON.stringify(body));
+}
+
+function serveStatic(request, response) {
+    if (request.method !== "GET" && request.method !== "HEAD") return false;
+    const requestPath = new URL(request.url, "http://localhost").pathname;
+    const relativePath = requestPath === "/" ? "homepage.html" : decodeURIComponent(requestPath).replace(/^[/\\]+/, "");
+    const filePath = path.resolve(staticRoot, relativePath);
+    const extension = path.extname(filePath).toLowerCase();
+    if (!filePath.startsWith(staticRoot + path.sep) || !mimeTypes[extension] || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return false;
+    response.writeHead(200, { "Content-Type": mimeTypes[extension], "X-Content-Type-Options": "nosniff" });
+    if (request.method === "HEAD") response.end();
+    else fs.createReadStream(filePath).pipe(response);
+    return true;
 }
 
 function isAllowed(request) {
@@ -40,9 +57,13 @@ function readBody(request) {
 }
 
 http.createServer(async (request, response) => {
-    if (request.method !== "POST" || request.url !== "/api/chat") return json(response, 404, { error: "Not found" });
-    if (!upstream) return json(response, 503, { error: "Chat is not configured yet." });
-    if (!isAllowed(request)) return json(response, 429, { error: "Too many requests. Please try again later." });
+    if (request.url !== "/api/chat") {
+        if (serveStatic(request, response)) return;
+        return json(response, 404, { error: "Niet gevonden" });
+    }
+    if (request.method !== "POST") return json(response, 405, { error: "Methode niet toegestaan" });
+    if (!upstream) return json(response, 503, { error: "De chat is nog niet ingesteld. Vraag de beheerder om KLM_API_URL in te stellen." });
+    if (!isAllowed(request)) return json(response, 429, { error: "Te veel berichten. Probeer het later opnieuw." });
 
     try {
         const body = JSON.parse(await readBody(request));
@@ -70,6 +91,6 @@ http.createServer(async (request, response) => {
         if (typeof reply !== "string" || !reply.trim()) throw new Error("Invalid model response");
         json(response, 200, { reply: reply.replace(/<think>[\s\S]*?<\/think>/g, "").trim() });
     } catch (error) {
-        json(response, 400, { error: error.name === "AbortError" ? "The assistant took too long to respond." : "The assistant is temporarily unavailable." });
+        json(response, 400, { error: error.name === "AbortError" ? "De assistent doet er te lang over. Probeer het opnieuw." : "De assistent is tijdelijk niet beschikbaar." });
     }
-}).listen(port, () => console.log(`KFP chat proxy listening on ${port}`));
+}).listen(port, () => console.log(`KFP-site en chat draaien op http://localhost:${port}/homepage.html`));
