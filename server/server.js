@@ -6,9 +6,9 @@ const path = require("node:path");
 const { URL } = require("node:url");
 
 const port = Number(process.env.PORT || 3000);
-const upstream = process.env.KLM_API_URL;
-const upstreamKey = process.env.KLM_API_KEY;
-const model = process.env.KLM_MODEL || "MinimaLabs/KLM-1.6-Chat";
+const upstream = "http://127.0.0.1:11434/v1/chat/completions";
+const upstreamKey = "ollama";
+const model = "qwen3:0.6b";
 const requests = new Map();
 const windowMs = 10 * 60 * 1000;
 const limit = 20;
@@ -73,14 +73,21 @@ http.createServer(async (request, response) => {
             return { role: message.role, content: message.content };
         });
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 30000);
+        const timeout = setTimeout(() => controller.abort(), 120000);
         let result;
         try {
             result = await fetch(new URL(upstream), {
                 method: "POST",
                 signal: controller.signal,
                 headers: { "Content-Type": "application/json", ...(upstreamKey ? { Authorization: `Bearer ${upstreamKey}` } : {}) },
-                body: JSON.stringify({ model, messages: [{ role: "system", content: system }, ...messages], max_tokens: 300, temperature: 0.3 })
+                body: JSON.stringify({
+                    model,
+                    messages: [{ role: "system", content: system }, ...messages],
+                    max_tokens: 100,
+                    temperature: 0.3,
+                    stream: false,
+                    think: false
+                })
             });
         } finally {
             clearTimeout(timeout);
@@ -91,6 +98,12 @@ http.createServer(async (request, response) => {
         if (typeof reply !== "string" || !reply.trim()) throw new Error("Invalid model response");
         json(response, 200, { reply: reply.replace(/<think>[\s\S]*?<\/think>/g, "").trim() });
     } catch (error) {
-        json(response, 400, { error: error.name === "AbortError" ? "De assistent doet er te lang over. Probeer het opnieuw." : "De assistent is tijdelijk niet beschikbaar." });
+        console.error("Chatbot error:", error);
+
+        json(response, 500, {
+            error: error.name === "AbortError"
+                ? "De assistent doet er te lang over."
+                : error.message
+        });
     }
 }).listen(port, () => console.log(`KFP-site en chat draaien op http://localhost:${port}/homepage.html`));
