@@ -6,7 +6,7 @@ const path = require("node:path");
 const { URL } = require("node:url");
 
 const port = Number(process.env.PORT || 3000);
-const upstream = "http://127.0.0.1:11434/api/chat";
+const upstream = "http://10.102.65.11:11434/api/chat";
 const model = "qwen3:0.6b";
 
 const staticRoot = path.resolve(__dirname, "..");
