@@ -15,7 +15,59 @@ const requests = new Map();
 const windowMs = 10 * 60 * 1000;
 const limit = 20;
 
-// KFP KENNISBANK
+// KFP INFORMATIE
+
+const context = `
+KFP is een gezamenlijk project van drie jonge software-developers.
+KFP helpt bedrijven met moderne en professionele websites.
+
+DIENSTEN:
+
+Websites maken:
+KFP maakt websites die aansluiten bij de wensen van klanten.
+Van simpele websites tot uitgebreide projecten.
+
+Websites onderhouden:
+KFP helpt met updates, verbeteringen en het oplossen van problemen.
+Zo blijven websites veilig, up-to-date en snel.
+
+Websites herinrichten:
+KFP kan bestaande websites opnieuw ontwerpen en inrichten.
+
+PRODUCTEN:
+
+Website Templates:
+Professionele templates om snel een mooie website te maken.
+Prijs: €109,99.
+
+Spoedcursus HTML/CSS:
+Leer de basis van HTML en CSS en begin zelf websites te maken.
+Prijs: €7,50.
+
+KFPlush:
+Een leuke KFP-plush voor echte KFP-fans.
+Prijs: €23,99.
+
+HET TEAM:
+
+Pieter Romkes:
+Student Software Developer aan Firda.
+Houdt van programmeren, sporten, gamen en vrienden.
+
+Klaas Hessel van Urk:
+Student Software Developer aan Firda College Emmeloord.
+Houdt van programmeren, nieuwe dingen leren, vrienden en gamen.
+
+Fayan Geertsma:
+Student Software Development aan Firda College Emmeloord.
+Ziet programmeren als een creatieve puzzel.
+Houdt van gamen en vrienden.
+
+CONTACT:
+Bezoekers kunnen via de contactpagina van de KFP-website contact opnemen.
+`;
+
+// KENNISBANK
 
 const knowledge = [
     {
@@ -74,9 +126,8 @@ const knowledge = [
             "website updaten"
         ],
         answer:
-            "KFP helpt met het onderhouden van websites. " +
-            "Denk aan updates, verbeteringen en het oplossen van problemen. " +
-            "Zo blijft je website veilig, up-to-date en snel."
+            "KFP helpt met het onderhouden van websites. Denk aan updates, " +
+            "verbeteringen en het oplossen van problemen. Zo blijft je website veilig, up-to-date en snel."
     },
     {
         name: "herinrichten",
@@ -91,8 +142,7 @@ const knowledge = [
             "website opnieuw inrichten"
         ],
         answer:
-            "Niet tevreden met het uiterlijk van je website? " +
-            "KFP kan je website opnieuw ontwerpen en inrichten voor een frisse uitstraling."
+            "Niet tevreden met het uiterlijk van je website? KFP kan je website opnieuw ontwerpen en inrichten voor een frisse uitstraling."
     },
     {
         name: "templates",
@@ -105,8 +155,7 @@ const knowledge = [
             "templates prijs"
         ],
         answer:
-            "KFP verkoopt professionele Website Templates waarmee je snel een mooie website kunt maken. " +
-            "De prijs is €109,99."
+            "KFP verkoopt professionele Website Templates waarmee je snel een mooie website kunt maken. De prijs is €109,99."
     },
     {
         name: "cursus",
@@ -121,8 +170,7 @@ const knowledge = [
             "cursus css"
         ],
         answer:
-            "Met de Spoedcursus HTML/CSS leer je de basis van HTML en CSS. " +
-            "Zo kun je zelf beginnen met het maken van websites. De prijs is €7,50."
+            "Met de Spoedcursus HTML/CSS leer je de basis van HTML en CSS. Zo kun je zelf beginnen met het maken van websites. De prijs is €7,50."
     },
     {
         name: "plush",
@@ -134,8 +182,7 @@ const knowledge = [
             "kfp knuffel"
         ],
         answer:
-            "De KFPlush is een leuke KFP-plush voor echte KFP-fans. " +
-            "De prijs is €23,99."
+            "De KFPlush is een leuke KFP-plush voor echte KFP-fans. De prijs is €23,99."
     },
     {
         name: "prijzen",
@@ -171,15 +218,18 @@ const knowledge = [
 const system = `
 Je bent de officiële chatbot van KFP.
 
+Je helpt bezoekers met vragen over KFP, de diensten en de producten.
+
 REGELS:
-- Antwoord uitsluitend in het Nederlands.
-- Gebruik alleen informatie uit de KFP-kennisbank.
-- Verzin nooit namen, prijzen, diensten of andere informatie.
-- Voeg geen informatie toe die niet in de kennisbank staat.
-- Als je iets niet weet, zeg dat eerlijk.
-- Gebruik eenvoudige en natuurlijke Nederlandse zinnen.
-- Houd antwoorden kort en duidelijk.
+- Antwoord altijd in het Nederlands.
+- Gebruik uitsluitend de meegeleverde KFP-informatie.
+- Verzin nooit namen, prijzen, diensten of andere bedrijfsinformatie.
 - Geef geen algemene kennisantwoorden.
+- Als een vraag niets met KFP te maken heeft, leg vriendelijk uit dat je alleen over KFP kunt helpen.
+- Als je het antwoord niet weet, geef dat eerlijk aan.
+- Gebruik eenvoudige, natuurlijke Nederlandse zinnen.
+- Houd antwoorden kort en duidelijk.
+- Geef altijd een antwoord. Laat het antwoord nooit leeg.
 `;
 
 // HULPFUNCTIES
@@ -220,13 +270,17 @@ function serveStatic(request, response) {
         return false;
     }
 
-    const relativePath = requestPath === "/"
-        ? "homepage.html"
-        : decodeURIComponent(requestPath).replace(/^[/\\]+/, "");
+    let relativePath;
+
+    try {
+        relativePath = requestPath === "/"
+            ? "homepage.html"
+            : decodeURIComponent(requestPath).replace(/^[/\\]+/, "");
+    } catch {
+        return false;
+    }
 
     const filePath = path.resolve(staticRoot, relativePath);
-
-    const extension = path.extname(filePath).toLowerCase();
 
     const mimeTypes = {
         ".html": "text/html; charset=utf-8",
@@ -238,6 +292,8 @@ function serveStatic(request, response) {
         ".svg": "image/svg+xml",
         ".ico": "image/x-icon"
     };
+
+    const extension = path.extname(filePath).toLowerCase();
 
     if (
         !filePath.startsWith(staticRoot + path.sep) ||
@@ -372,7 +428,7 @@ function searchKnowledge(question) {
 
 // OLLAMA
 
-async function askOllama(question, answer) {
+async function askOllama(question, information) {
     const controller = new AbortController();
 
     const timeout = setTimeout(() => {
@@ -396,16 +452,16 @@ async function askOllama(question, answer) {
                     {
                         role: "user",
                         content:
-                            "Beantwoord de vraag uitsluitend met deze informatie:\n\n" +
-                            answer +
-                            "\n\nVraag: " +
+                            "Gebruik deze informatie over KFP:\n\n" +
+                            information +
+                            "\n\nBeantwoord nu deze vraag:\n" +
                             question
                     }
                 ],
                 stream: false,
                 think: false,
                 options: {
-                    num_predict: 100,
+                    num_predict: 150,
                     temperature: 0.2
                 }
             })
@@ -416,7 +472,6 @@ async function askOllama(question, answer) {
         }
 
         const payload = await result.json();
-
         const reply = payload?.message?.content;
 
         if (typeof reply !== "string" || !reply.trim()) {
@@ -524,36 +579,46 @@ http.createServer(async (request, response) => {
 
         const match = searchKnowledge(question);
 
+        // 4. ALS ER GEEN MATCH IS
+
         if (!match) {
-            return json(response, 200, {
-                reply:
-                    "Daar kan ik je helaas niet mee helpen. " +
-                    "Ik kan alleen vragen beantwoorden over KFP, onze diensten en onze producten."
-            });
+            try {
+                const reply = await askOllama(
+                    lastMessage.content,
+                    context
+                );
+
+                return json(response, 200, {
+                    reply
+                });
+
+            } catch (error) {
+                console.error("Ollama error:", error);
+
+                return json(response, 200, {
+                    reply:
+                        "Sorry! Ik kan momenteel geen antwoord geven. " +
+                        "Probeer het later opnieuw of neem contact op met KFP."
+                });
+            }
         }
 
-        // 4. DIRECTE ANTWOORDEN
+        // 5. DIRECTE ANTWOORDEN
 
-        // Teamvragen altijd rechtstreeks beantwoorden
-        if (match.name === "overons") {
-            return json(response, 200, {
-                reply: match.answer
-            });
-        }
-
-        // Productprijzen rechtstreeks beantwoorden
         if (
+            match.name === "overons" ||
             match.name === "prijzen" ||
             match.name === "templates" ||
             match.name === "cursus" ||
-            match.name === "plush"
+            match.name === "plush" ||
+            match.name === "contact"
         ) {
             return json(response, 200, {
                 reply: match.answer
             });
         }
 
-        // 5. OLLAMA VOOR OVERIGE VRAGEN
+        // 6. OVERIGE VRAGEN VIA OLLAMA
 
         try {
             const reply = await askOllama(
@@ -568,7 +633,6 @@ http.createServer(async (request, response) => {
         } catch (error) {
             console.error("Ollama error:", error);
 
-            // Als Ollama niet werkt, gebruik het kennisbankantwoord
             return json(response, 200, {
                 reply: match.answer
             });
